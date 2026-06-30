@@ -3,24 +3,73 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Stock OG Bet</title>
+    <title>Roblox Drop App</title>
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <style>
+        :root {
+            --bg: #0d0d12;
+            --text: #ffffff;
+            --text-dim: #8b8b99;
+            --header-bg: rgba(22,22,28,0.8);
+            --header-border: rgba(255,255,255,0.05);
+            --panel-bg: #16161a;
+            --panel-border: rgba(255,255,255,0.05);
+            --card-grad-top: #1f1f25;
+            --card-grad-bottom: #16161a;
+            --card-border: rgba(255,255,255,0.08);
+            --surface: #1f1f25;
+            --surface-border: #2a2a35;
+            --surface-soft: rgba(255,255,255,0.05);
+            --outline-border: rgba(255,255,255,0.2);
+            --modal-bg: #16161a;
+            --modal-border: rgba(255,255,255,0.1);
+            --modal-overlay: rgba(0,0,0,0.8);
+            --nav-bg: rgba(22,22,28,0.95);
+            --nav-border: rgba(255,255,255,0.05);
+            --input-bg: #1f1f25;
+            --shadow-soft: rgba(0,0,0,0.6);
+            --title-grad: linear-gradient(90deg,#ffffff,#8b8b99);
+        }
+        [data-theme="light"] {
+            --bg: #f2f2f7;
+            --text: #14141a;
+            --text-dim: #6b6b76;
+            --header-bg: rgba(255,255,255,0.85);
+            --header-border: rgba(0,0,0,0.06);
+            --panel-bg: #ffffff;
+            --panel-border: rgba(0,0,0,0.06);
+            --card-grad-top: #ffffff;
+            --card-grad-bottom: #f0f0f5;
+            --card-border: rgba(0,0,0,0.08);
+            --surface: #ffffff;
+            --surface-border: #e2e2ea;
+            --surface-soft: rgba(0,0,0,0.04);
+            --outline-border: rgba(0,0,0,0.15);
+            --modal-bg: #ffffff;
+            --modal-border: rgba(0,0,0,0.08);
+            --modal-overlay: rgba(20,20,26,0.4);
+            --nav-bg: rgba(255,255,255,0.92);
+            --nav-border: rgba(0,0,0,0.06);
+            --input-bg: #f2f2f7;
+            --shadow-soft: rgba(0,0,0,0.15);
+            --title-grad: linear-gradient(90deg,#14141a,#6b6b76);
+        }
         * {box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
-        body {font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background-color:#0d0d12;color:#ffffff;margin:0;padding:0;display:flex;flex-direction:column;height:100vh;overflow:hidden;}
+        body {font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background-color:var(--bg);color:var(--text);margin:0;padding:0;display:flex;flex-direction:column;height:100vh;overflow:hidden;transition:background-color 0.3s ease,color 0.3s ease;}
         
         img { border-radius: 12px; border: 1px solid rgba(255,255,255,0.1); object-fit: cover; }
         
-        .header {display:flex;justify-content:space-between;align-items:center;padding:15px 20px;background:rgba(22,22,28,0.8);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,0.05);z-index:10;}
+        .header {display:flex;justify-content:space-between;align-items:center;padding:15px 20px;background:var(--header-bg);backdrop-filter:blur(10px);border-bottom:1px solid var(--header-border);z-index:10;}
         .user-info {display:flex;align-items:center;gap:12px;}
         .avatar {width:40px;height:40px;background:linear-gradient(135deg,#6c5ce7,#a29bfe);border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:18px;box-shadow:0 4px 10px rgba(108,92,231,0.3);}
         .balance-container {background:rgba(0,184,148,0.15);border:1px solid rgba(0,184,148,0.4);padding:8px 15px;border-radius:12px;font-weight:800;color:#00b894;font-size:16px;display:flex;align-items:center;gap:5px;box-shadow:0 0 15px rgba(0,184,148,0.1);}
+        .theme-toggle {width:38px;height:38px;border-radius:12px;background:var(--surface-soft);border:1px solid var(--header-border);display:flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer;margin-left:10px;}
         .content {flex-grow:1;overflow-y:auto;padding:20px;padding-bottom:100px;}
-        .section-title {margin:0 0 20px 0;font-size:24px;font-weight:800;background:linear-gradient(90deg,#ffffff,#8b8b99);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+        .section-title {margin:0 0 20px 0;font-size:24px;font-weight:800;background:var(--title-grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
         .cases-grid {display:grid;grid-template-columns:repeat(2,1fr);gap:15px;}
-        .case-card {background:linear-gradient(180deg,#1f1f25 0%,#16161a 100%);border-radius:20px;padding:20px 15px;text-align:center;border:1px solid rgba(255,255,255,0.08);cursor:pointer;position:relative;overflow:hidden;transition:all 0.3s ease;}
+        .case-card {background:linear-gradient(180deg,var(--card-grad-top) 0%,var(--card-grad-bottom) 100%);border-radius:20px;padding:20px 15px;text-align:center;border:1px solid var(--card-border);cursor:pointer;position:relative;overflow:hidden;transition:all 0.3s ease;}
         .case-card:active {transform:scale(0.95);}
-        .case-card-img {height:90px;margin-bottom:15px;display:flex;align-items:center;justify-content:center;font-size:60px;filter:drop-shadow(0 10px 15px rgba(0,0,0,0.6));}
+        .case-card-img {height:90px;margin-bottom:15px;display:flex;align-items:center;justify-content:center;font-size:60px;filter:drop-shadow(0 10px 15px var(--shadow-soft));}
         .case-card-img img {max-width:100%;max-height:100%;}
         .case-card-title {font-size:16px;font-weight:800;margin-bottom:8px;}
         .case-card-price {color:#fdcb6e;font-weight:bold;font-size:14px;background:rgba(253,203,110,0.15);display:inline-block;padding:6px 12px;border-radius:8px;}
@@ -30,30 +79,30 @@
         .btn-success {background:linear-gradient(135deg,#00b894,#55efc4);box-shadow:0 4px 15px rgba(0,184,148,0.4);}
         .btn-warning {background:linear-gradient(135deg,#fdcb6e,#ffeaa7);box-shadow:0 4px 15px rgba(253,203,110,0.4);color:#2d3436;}
         .btn-primary {background:linear-gradient(135deg,#0984e3,#74b9ff);box-shadow:0 4px 15px rgba(9,132,227,0.4);}
-        .btn-outline {background:transparent;border:1px solid rgba(255,255,255,0.2);box-shadow:none;}
-        .panel {background:#16161a;border-radius:20px;padding:20px;text-align:center;border:1px solid rgba(255,255,255,0.05);margin-bottom:20px;}
+        .btn-outline {background:transparent;border:1px solid var(--outline-border);box-shadow:none;color:var(--text);}
+        .panel {background:var(--panel-bg);border-radius:20px;padding:20px;text-align:center;border:1px solid var(--panel-border);margin-bottom:20px;}
         .inventory-grid {display:grid;grid-template-columns:repeat(2,1fr);gap:12px;}
-        .inv-item {background:#1f1f25;border-radius:16px;padding:15px 10px;text-align:center;border:1px solid #2a2a35;position:relative;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:space-between;}
+        .inv-item {background:var(--surface);border-radius:16px;padding:15px 10px;text-align:center;border:1px solid var(--surface-border);position:relative;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:space-between;}
         .inv-item.selected {border-color:#6c5ce7;background:rgba(108,92,231,0.1);transform:translateY(-3px);box-shadow:0 8px 20px rgba(108,92,231,0.2);}
         .inv-item-img {height:50px;margin-bottom:10px;display:flex;align-items:center;justify-content:center;font-size:40px;}
         .inv-item-img img {max-width:100%;max-height:100%;}
         .inv-item-name {font-size:12px;font-weight:700;width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:8px;}
-        .inv-item-price {font-size:11px;color:#8b8b99;background:rgba(255,255,255,0.05);padding:4px 8px;border-radius:6px;}
+        .inv-item-price {font-size:11px;color:var(--text-dim);background:var(--surface-soft);padding:4px 8px;border-radius:6px;}
         .craft-slots {display:flex;justify-content:center;gap:15px;margin:20px 0 25px 0;}
-        .craft-slot {width:80px;height:80px;background:#1f1f25;border:2px dashed rgba(255,255,255,0.2);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:40px;}
+        .craft-slot {width:80px;height:80px;background:var(--surface);border:2px dashed var(--outline-border);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:40px;}
         .craft-slot img {max-width: 80%; max-height: 80%; border:none;}
         .craft-slot.filled {border-style:solid;border-color:#6c5ce7;background:rgba(108,92,231,0.1);box-shadow:0 0 20px rgba(108,92,231,0.2);transform:scale(1.05);}
         .roulette-container {display:none;flex-direction:column;align-items:center;justify-content:center;height:60vh;}
-        .roulette-wrapper {width:100%;height:160px;background:#16161a;overflow:hidden;position:relative;border-radius:20px;border:1px solid rgba(255,255,255,0.1);box-shadow:inset 0 0 40px rgba(0,0,0,0.8),0 10px 30px rgba(0,0,0,0.5);}
+        .roulette-wrapper {width:100%;height:160px;background:var(--panel-bg);overflow:hidden;position:relative;border-radius:20px;border:1px solid var(--modal-border);box-shadow:inset 0 0 40px var(--shadow-soft),0 10px 30px var(--shadow-soft);}
         .roulette-items {display:flex;height:100%;}
-        .item {min-width:140px;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;border-right:1px solid rgba(255,255,255,0.03);font-size:60px;}
-        .item img {max-width:80px;max-height:80px; filter: drop-shadow(0 5px 10px rgba(0,0,0,0.5)); border:none;}
+        .item {min-width:140px;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;border-right:1px solid var(--header-border);font-size:60px;}
+        .item img {max-width:80px;max-height:80px; filter: drop-shadow(0 5px 10px var(--shadow-soft)); border:none;}
         .item-text {font-size:16px;font-weight:bold;text-align:center;padding:0 10px;}
         .selector-line {position:absolute;top:0;bottom:0;left:50%;width:4px;background:#fdcb6e;z-index:10;transform:translateX(-50%);box-shadow:0 0 20px #fdcb6e;}
-        .nav {display:flex;justify-content:space-between;background:rgba(22,22,28,0.95);backdrop-filter:blur(15px);padding:12px 5px 20px 5px;border-top:1px solid rgba(255,255,255,0.05);position:fixed;bottom:0;width:100%;z-index:100;}
-        .nav-btn {background:none;color:#8b8b99;border:none;font-size:11px;font-weight:600;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;flex:1;}
+        .nav {display:flex;justify-content:space-between;background:var(--nav-bg);backdrop-filter:blur(15px);padding:12px 5px 20px 5px;border-top:1px solid var(--nav-border);position:fixed;bottom:0;width:100%;z-index:100;}
+        .nav-btn {background:none;color:var(--text-dim);border:none;font-size:11px;font-weight:600;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;flex:1;}
         .nav-icon {font-size:22px;opacity:0.5;filter:grayscale(100%); transition: all 0.2s;}
-        .nav-btn.active {color:#ffffff;}
+        .nav-btn.active {color:var(--text);}
         .nav-btn.active .nav-icon {opacity:1;filter:grayscale(0%);transform:translateY(-4px) scale(1.1);}
         .page {display:none;animation:fadeIn 0.4s ease;}
         .page.active {display:block;}
@@ -61,8 +110,8 @@
         .tab-content.active {display:block;}
         
         @keyframes scaleUp { from { transform: scale(0.95); opacity: 0; } to { transform: scale(1); opacity: 1; } }
-        .modal-overlay {display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.8);backdrop-filter:blur(8px);align-items:center;justify-content:center;z-index:200;}
-        .modal-content {background:#16161a;padding:30px 25px;border-radius:28px;text-align:center;border:1px solid rgba(255,255,255,0.1);width:90%;max-width:360px;box-shadow:0 25px 50px rgba(0,0,0,0.5);max-height:85vh;overflow-y:auto; transform: scale(0.95); opacity: 0;}
+        .modal-overlay {display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:var(--modal-overlay);backdrop-filter:blur(8px);align-items:center;justify-content:center;z-index:200;}
+        .modal-content {background:var(--modal-bg);padding:30px 25px;border-radius:28px;text-align:center;border:1px solid var(--modal-border);width:90%;max-width:360px;box-shadow:0 25px 50px var(--shadow-soft);max-height:85vh;overflow-y:auto; transform: scale(0.95); opacity: 0;}
         
         #resultItemIcon img { max-height: 160px; max-width: 100%; object-fit: contain; }
         
@@ -70,9 +119,9 @@
         .modal-overlay.show {display:flex;animation:fadeIn 0.2s ease;}
         
         .drops-list-grid {display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
-        .drop-item-card {background:#1f1f25;border:1px solid rgba(255,255,255,0.03);border-radius:12px;padding:10px 5px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center; min-height: 110px;}
+        .drop-item-card {background:var(--surface);border:1px solid var(--header-border);border-radius:12px;padding:10px 5px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center; min-height: 110px;}
         .drop-item-card img { max-width: 60px; max-height: 60px; margin-bottom: 8px;}
-        .ref-box {display:flex;align-items:center;background:#1f1f25;border-radius:12px;padding:10px;margin-top:10px;border:1px solid rgba(255,255,255,0.1);}
+        .ref-box {display:flex;align-items:center;background:var(--surface);border-radius:12px;padding:10px;margin-top:10px;border:1px solid var(--modal-border);}
         .ref-link {flex-grow:1;color:#00b894;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
         
         .multi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; max-height: 40vh; overflow-y: auto; margin-bottom: 20px; padding-right: 5px; }
@@ -81,7 +130,7 @@
         @keyframes fadeIn {from{opacity:0;} to{opacity:1;}}
     </style>
 </head>
-<body>
+<body data-theme="dark">
 
 <div class="header">
     <div class="user-info">
@@ -94,6 +143,7 @@
     <div class="balance-container">
         <span id="balanceAmount">0</span> ₽
     </div>
+    <div class="theme-toggle" id="themeToggle" onclick="toggleTheme()">🌙</div>
 </div>
 
 <div class="content" style="padding-bottom: 80px;">
@@ -335,6 +385,26 @@
     let tg = window.Telegram.WebApp;
     tg.expand();
 
+    const BOT_USERNAME = "OGStockBetbot";
+
+    function applyTheme(theme) {
+        document.body.setAttribute('data-theme', theme);
+        document.getElementById('themeToggle').innerText = theme === 'dark' ? '🌙' : '☀️';
+        if (tg.setHeaderColor) {
+            try { tg.setHeaderColor(theme === 'dark' ? '#16161a' : '#ffffff'); } catch(e) {}
+        }
+        if (tg.setBackgroundColor) {
+            try { tg.setBackgroundColor(theme === 'dark' ? '#0d0d12' : '#f2f2f7'); } catch(e) {}
+        }
+    }
+
+    function toggleTheme() {
+        const current = document.body.getAttribute('data-theme');
+        const next = current === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+        db.save('theme_pref', next);
+    }
+
     const db = {
         save: function(k, v) { 
             localStorage.setItem(k, v); 
@@ -413,7 +483,6 @@
         'agent_pechen': { id: 'agent_pechen', type: 'agent', name: 'Агент Pechen', color: '#eb4b4b', image: 'https://i.postimg.cc/D0SPxTVm/IMAGE-2026-02-28-18-11-59.jpg', price: 0, weight: 35, buffs: 'Удача: +5% шанс выиграть в Апгрейде.' },
         'agent_150k': { id: 'agent_150k', type: 'money', name: 'Кэшбэк 150 000 ₽', color: '#b0c3d9', price: 150000, weight: 64.796 },
 
-        // НОВЫЙ КЕЙС ОПИУМ
         'opium_key': { id: 'opium_key', type: 'key', name: 'Ключ Опиум', color: '#ffea00', price: 50000, image: 'https://i.postimg.cc/TwBPtkP2/IMAGE-2026-03-01-12-15-31.jpg' },
         
         'op_mask': { id: 'op_mask', type: 'item', name: 'Маска Пятница 13', color: '#ffea00', image: 'https://i.postimg.cc/cHtxtQB5/IMAGE-2026-03-01-12-17-04.jpg', price: 10000000, weight: 0.001, isSecret: true },
@@ -447,7 +516,6 @@
         { id: 'opium_key', name: 'Ключ Опиум', price: 50000, image: 'https://i.postimg.cc/TwBPtkP2/IMAGE-2026-03-01-12-15-31.jpg' }
     ];
 
-    // --- ФУНКЦИИ ПРИВЯЗКИ ROBLOX ---
     function updateProfileUI() {
         const statusDiv = document.getElementById('robloxLinkedStatus');
         if (linkedRobloxAcc) {
@@ -578,7 +646,6 @@
         }
     }
 
-    // --- ФУНКЦИИ АГЕНТОВ И БАФФОВ ---
     function hasAgent(agentId) { return inventory.some(i => i.id === agentId); }
     function getAnyAgent() { return inventory.find(i => i.type === 'agent'); }
 
@@ -634,7 +701,6 @@
         let totalWeight = list.reduce((sum, item) => sum + (item.weight || 1), 0);
         let random = Math.random() * totalWeight;
         for (let i = 0; i < list.length; i++) {
-            // FIX #12: возвращаем из list (с модифицированными весами), а не из dropList
             if (random < (list[i].weight || 1)) return list[i];
             random -= (list[i].weight || 1);
         }
@@ -656,6 +722,9 @@
     }
 
     window.onload = async () => {
+        let savedTheme = await db.load('theme_pref');
+        applyTheme(savedTheme === 'light' ? 'light' : 'dark');
+
         let initial = "И";
         if (tg.initDataUnsafe && tg.initDataUnsafe.user) {
             let u = tg.initDataUnsafe.user;
@@ -744,7 +813,6 @@
             let uStr = await db.load('processed_ungives'); let processedUngives = uStr ? JSON.parse(uStr) : [];
             if (!processedUngives.includes(ungiveId)) {
                 let deduct = parseInt(ungiveAmount);
-                // FIX #13: clamp до нуля корректно — не уходим в минус
                 balance = Math.max(0, balance - deduct);
                 processedUngives.push(ungiveId); db.save('processed_ungives', JSON.stringify(processedUngives));
                 tg.showAlert(`⚠️ Внимание! Администратор списал с вашего баланса ${deduct.toLocaleString('ru-RU')} ₽.\nТекущий баланс: ${balance.toLocaleString('ru-RU')} ₽`);
@@ -755,7 +823,7 @@
 
         document.getElementById('tgUserName').innerText = userName;
         document.getElementById('userAvatar').innerText = initial;
-        document.getElementById('refLink').innerText = `t.me/StockOGCasesBot?start=ref${tg.initDataUnsafe?.user?.id || '123'}`;
+        document.getElementById('refLink').innerText = `t.me/${BOT_USERNAME}?start=ref${tg.initDataUnsafe?.user?.id || '123'}`;
         updateAgentStatus();
 
         let returnItemId = urlParams.get('return_item');
@@ -781,14 +849,12 @@
         if (btnElement) { document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active')); btnElement.classList.add('active'); }
         if(pageId === 'inventory') renderInventory();
         if(pageId === 'games') { renderCraftInventory(); updateUpgUI(); }
-        // FIX #14: updateBonusButton — async, нужен await
         if(pageId === 'bonus') await updateBonusButton();
     }
 
     function switchShopTab(tabId) {
         document.getElementById('casesGrid').style.display = tabId === 'cases' ? 'grid' : 'none';
         document.getElementById('keysGrid').style.display = tabId === 'keys' ? 'grid' : 'none';
-        // FIX #16: classList.replace ненадёжен если класс уже нужный — используем явное добавление/удаление
         const casesBtn = document.getElementById('btnTabCases');
         const keysBtn = document.getElementById('btnTabKeys');
         if (tabId === 'cases') {
@@ -1015,7 +1081,7 @@
         updateBalanceUI(); db.save('pending_claim_multi', 'null'); finishOpening(); 
     }
     
-    function claimLuckyPromo(btn) { if (btn) btn.disabled = true; if (!lastWonItem) return; lastWonItem = null; tg.openTelegramLink('https://t.me/StockOGCasesBot?start=lucky'); finishOpening(); }
+    function claimLuckyPromo(btn) { if (btn) btn.disabled = true; if (!lastWonItem) return; lastWonItem = null; tg.openTelegramLink(`https://t.me/${BOT_USERNAME}?start=lucky`); finishOpening(); }
     function keepItem(btn) { if (btn) btn.disabled = true; if (!lastWonItem) return; let itemToKeep = lastWonItem; lastWonItem = null; inventory.push({ ...itemToKeep, invId: String(Date.now() + Math.random()) }); saveAllData(); db.save('pending_claim', 'null'); updateAgentStatus(); finishOpening(); }
     function sellFromModal(btn) { if (btn) btn.disabled = true; if (!lastWonItem) return; let priceNum = lastWonItem.price || 0; if (hasAgent('agent_perfecto') && lastWonItem.type !== 'money' && lastWonItem.type !== 'agent' && lastWonItem.type !== 'promo') priceNum = Math.floor(priceNum * 1.10); lastWonItem = null; balance += priceNum; updateBalanceUI(); db.save('pending_claim', 'null'); finishOpening(); }
     function takeMoney(btn) { if (btn) btn.disabled = true; if (!lastWonItem) return; const priceNum = lastWonItem.price || 0; lastWonItem = null; balance += priceNum; updateBalanceUI(); db.save('pending_claim', 'null'); finishOpening(); }
@@ -1059,12 +1125,12 @@
             inventory.splice(itemIdx, 1); saveAllData(); renderInventory(); closeModal('withdrawModal');
             const payloadStr = `${item.id}||${item.price || 0}||${linkedRobloxAcc}`;
             const payload = btoa(unescape(encodeURIComponent(payloadStr))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-            tg.openTelegramLink(`https://t.me/StockOGCasesBot?start=wd_${payload}`);
+            tg.openTelegramLink(`https://t.me/${BOT_USERNAME}?start=wd_${payload}`);
             btn.innerText = 'Подтвердить вывод'; btn.disabled = false;
         }, 300);
     }
 
-    function applyPromo(btn) { const code = document.getElementById('promoInput').value.trim(); if (!code) { alert("Пожалуйста, введите промокод!"); return; } btn.disabled = true; btn.innerText = '...'; tg.openTelegramLink(`https://t.me/StockOGCasesBot?start=promo_${code}`); setTimeout(() => { document.getElementById('promoInput').value = ''; btn.disabled = false; btn.innerText = 'ОК'; }, 2000); }
+    function applyPromo(btn) { const code = document.getElementById('promoInput').value.trim(); if (!code) { alert("Пожалуйста, введите промокод!"); return; } btn.disabled = true; btn.innerText = '...'; tg.openTelegramLink(`https://t.me/${BOT_USERNAME}?start=promo_${code}`); setTimeout(() => { document.getElementById('promoInput').value = ''; btn.disabled = false; btn.innerText = 'ОК'; }, 2000); }
     function copyRefLink() { navigator.clipboard.writeText(document.getElementById('refLink').innerText).then(() => { alert('Реферальная ссылка скопирована!'); }); }
 
     function renderCraftInventory() {
